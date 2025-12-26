@@ -42,7 +42,22 @@ docker-compose exec app bin/rails db:create
 docker-compose exec app bin/rails db:migrate
 ```
 
-### 6. Truy cập ứng dụng
+### 6. Seed data
+
+Seed 1,000,000 posts và comments (mỗi post có tối đa 5,000 comments):
+
+```bash
+# Seed cả posts và comments
+docker-compose exec -T app rails db:seed_posts_and_comments
+
+# Hoặc seed riêng từng phần
+docker-compose exec -T app rails db:seed_posts
+docker-compose exec -T app rails db:seed_comments
+```
+
+**Lưu ý:** Seed comments có thể mất rất nhiều thời gian (vài giờ đến vài ngày) vì số lượng lớn.
+
+### 7. Truy cập ứng dụng
 
 Mở trình duyệt và truy cập: **http://localhost:3000**
 
