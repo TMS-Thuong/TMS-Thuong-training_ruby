@@ -10,6 +10,8 @@ Rails.application.routes.draw do
   post 'auth/logout', to: 'authentication#logout'
   post 'auth/refresh', to: 'authentication#refresh'
 
-  # Defines the root path route ("/")
-  # root "posts#index"
+  # Posts routes
+  resources :posts, only: [:index, :show] do
+    resources :comments, only: [:create]
+  end
 end
