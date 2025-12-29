@@ -18,6 +18,8 @@ class CommentForm
       user_id: user_id
     )
     
+    CommentCountSyncJob.perform_later(post_id)
+    
     true
   rescue ActiveRecord::RecordInvalid => e
     errors.add(:base, e.message)
